@@ -16,3 +16,6 @@ dist/
 
 # Processed datasets
 ml/dataset/processed/
+
+# Local database
+backend/database/
