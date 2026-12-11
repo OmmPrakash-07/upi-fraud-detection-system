@@ -1,160 +1,226 @@
-# Real-Time UPI Fraud Detection System Using Machine Learning
+# UPI Fraud Detection System
 
-An intelligent fraud detection prototype designed to identify potentially fraudulent digital payment transactions using Machine Learning.
+### Real-Time Transaction Fraud Detection Using Machine Learning
 
-The project aims to analyze transaction patterns, detect suspicious activities, and provide fraud risk insights through a web-based dashboard.
+<p align="center">
+  <strong>An ML-powered fraud detection prototype for identifying potentially fraudulent digital payment transactions.</strong>
+</p>
 
----
-
-## Project Overview
-
-Digital payment platforms have made financial transactions faster and more convenient. However, fraudulent transactions and suspicious payment activities remain significant challenges.
-
-The **Real-Time UPI Fraud Detection System** aims to address this problem using Machine Learning algorithms that analyze transaction data and classify transactions as:
-
-- **Legitimate:** Normal transaction activity.
-- **Fraudulent:** Potentially suspicious transaction activity.
-
-The system is being developed with a React-based frontend, Python-based backend, and Machine Learning models.
-
-> **Dataset Note:** This project currently uses the PaySim synthetic mobile money transaction dataset. It is a UPI-inspired fraud detection prototype, not a system trained on actual UPI banking transaction records.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI"/>
+  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React"/>
+  <img src="https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="Scikit-learn"/>
+  <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite"/>
+</p>
 
 ---
 
-## Project Objectives
+## 📌 Overview
 
-- Analyze digital payment transaction patterns.
-- Identify potentially fraudulent transactions using Machine Learning.
-- Compare multiple classification algorithms.
-- Evaluate models using fraud-focused performance metrics.
-- Provide a user-friendly dashboard for transaction analysis.
-- Develop a foundation for real-time fraud prediction through an API.
+The **UPI Fraud Detection System** is a machine learning-based application designed to analyze digital payment transactions and identify potentially fraudulent activities.
 
----
+The system uses transaction attributes such as transaction amount, transaction type, and transaction step to estimate the probability of fraud.
 
-## Technology Stack
+A trained Random Forest classifier generates a fraud probability score and classifies transactions into risk categories. The backend is developed using FastAPI, while SQLite stores transaction records and prediction results.
+
+The project uses the PaySim synthetic mobile-money transaction dataset to develop and evaluate its machine learning models.
+
+## 🎯 Objectives
+
+- Detect potentially fraudulent digital payment transactions.
+- Apply machine learning algorithms to transaction data.
+- Estimate the probability of fraudulent activity.
+- Classify transactions into LOW, MEDIUM, and HIGH risk categories.
+- Store transaction details and prediction history.
+- Provide dashboard statistics for transaction monitoring.
+- Develop a modular full-stack fraud detection application.
+
+## ✨ Key Features
+
+### Machine Learning
+- Exploratory Data Analysis (EDA).
+- Data cleaning and preprocessing.
+- One-hot encoding of transaction types.
+- Handling highly imbalanced transaction data.
+- Logistic Regression, Random Forest, and XGBoost model training.
+- Model evaluation using Precision, Recall, F1-score, PR-AUC, and ROC-AUC.
+- Threshold-based fraud classification.
+
+### Backend
+- RESTful APIs using FastAPI.
+- Random Forest model integration.
+- Input validation using Pydantic.
+- Automatic prediction storage.
+- SQLite database integration.
+- Transaction history and transaction details APIs.
+- Dashboard statistics API.
+- Interactive Swagger API documentation.
+
+### Frontend — Development Roadmap
+- React-based dashboard.
+- Transaction fraud analysis interface.
+- Transaction history.
+- Fraud analytics and visualizations.
+- Responsive user interface.
+
+## 🛠️ Technology Stack
 
 | Category | Technologies |
 |---|---|
-| Frontend | React.js, Vite, JavaScript |
-| Backend | Python, FastAPI |
+| Programming Language | Python, JavaScript |
+| Frontend | React.js, Vite |
+| Backend | FastAPI |
 | Machine Learning | Scikit-learn, XGBoost |
 | Data Processing | Pandas, NumPy |
-| Data Visualization | Matplotlib, Seaborn, Recharts |
-| Model Explainability | SHAP (planned) |
-| Database | PostgreSQL (planned) |
-| API Testing | Postman |
+| Data Visualization | Matplotlib, Seaborn |
+| Database | SQLite, SQLAlchemy |
+| Data Validation | Pydantic |
+| Model Serialization | Joblib |
+| API Testing | Swagger UI, Postman |
 | Version Control | Git, GitHub |
-| Deployment | Vercel, Render (planned) |
 
----
+## 🧠 Machine Learning Approach
 
-## System Architecture
+Three machine learning algorithms were trained and evaluated:
+
+1. Logistic Regression
+2. Random Forest
+3. XGBoost
+
+### Dataset Information
+
+**Dataset:** PaySim Synthetic Mobile Money Transaction Dataset
+
+**Original dataset size:** 6,362,620 records
+
+**Number of features:** 11
+
+**Fraud distribution:**
+
+| Transaction Class | Records |
+|---|---:|
+| Legitimate | 6,354,407 |
+| Fraudulent | 8,213 |
+| Total | 6,362,620 |
+
+Fraudulent transactions represent approximately 0.129% of the dataset, making this a highly imbalanced classification problem.
+
+### Selected Features
+
+The initial model uses seven input features:
+
+- `step`
+- `amount`
+- `type_CASH_IN`
+- `type_CASH_OUT`
+- `type_DEBIT`
+- `type_PAYMENT`
+- `type_TRANSFER`
+
+The target variable is `isFraud`.
+
+Raw transaction identifiers and selected post-transaction fields were excluded from the initial feature set to reduce leakage risks.
+
+### Data Preprocessing
+
+- Selected relevant transaction features.
+- Applied one-hot encoding to transaction types.
+- Used stratified train-test splitting.
+- Training data: 80%
+- Testing data: 20%
+- Preserved the original fraud-class distribution.
+
+**Training dataset:** 5,090,096 records
+
+**Testing dataset:** 1,272,524 records
+
+### Model Evaluation
+
+The following results were obtained on the held-out test dataset using validation-selected classification thresholds.
+
+| Model | Threshold | Precision | Recall | F1-Score | PR-AUC | ROC-AUC |
+|---|---:|---:|---:|---:|---:|---:|
+| Random Forest | 0.70 | 63.42% | 22.58% | 33.30% | 0.2836 | 0.9224 |
+| XGBoost | 0.90 | 8.88% | 52.22% | 15.18% | 0.2572 | 0.9598 |
+| Logistic Regression | 0.99 | 5.33% | 10.23% | 7.00% | 0.0207 | 0.9194 |
+
+**Selected model: Random Forest**
+
+Random Forest achieved the highest F1-score and PR-AUC among the evaluated models at the selected thresholds. It also produced fewer false positives than the other two models.
+
+The current prediction API uses a classification threshold of `0.70`.
+
+**Note:** Random Forest was trained on a stratified 500,000-record sample, XGBoost on a 500,000-record sample, and Logistic Regression on the full training dataset. Therefore, this comparison is useful for model selection but is not a fully controlled benchmark.
+
+## 🏗️ System Architecture
 
 ```text
-                 USER
-                   |
-                   v
-          REACT.JS FRONTEND
-                   |
-                   v
-             FASTAPI BACKEND
-                   |
-                   v
-          MACHINE LEARNING MODEL
-                   |
-                   v
-          FRAUD PREDICTION RESULT
-                   |
-                   v
-          DASHBOARD / ANALYTICS
-                   |
-                   v
-              POSTGRESQL
+                 User
+                  |
+                  v
+          React Frontend
+                  |
+                  v
+             FastAPI
+                  |
+          +-------+-------+
+          |               |
+          v               v
+    Prediction API   Dashboard API
+          |
+          v
+    Random Forest Model
+          |
+          v
+    Fraud Probability
+          |
+          v
+    Risk Classification
+          |
+          v
+      SQLite Database
+          |
+          v
+    Transaction History
 ```
 
-*The architecture represents the planned system. Backend, database integration, and model serving are under development.*
-
----
-
-## Dataset Information
-
-This project uses the **PaySim Synthetic Financial Dataset**.
-
-Dataset characteristics:
-
-| Attribute | Value |
-|---|---:|
-| Total Transactions | 6,362,620 |
-| Total Features | 11 |
-| Fraud Transactions | 8,213 |
-| Legitimate Transactions | 6,354,407 |
-| Missing Values | 0 |
-| Duplicate Records | 0 |
-
-### Dataset Features
-
-- `step` – Simulation time step.
-- `type` – Transaction type.
-- `amount` – Transaction amount.
-- `nameOrig` – Originating account identifier.
-- `oldbalanceOrg` – Origin account balance before transaction.
-- `newbalanceOrig` – Origin account balance after transaction.
-- `nameDest` – Destination account identifier.
-- `oldbalanceDest` – Destination account balance before transaction.
-- `newbalanceDest` – Destination account balance after transaction.
-- `isFraud` – Fraud target label.
-- `isFlaggedFraud` – Existing fraud flag.
-
-### Initial EDA Findings
-
-- No missing values were found.
-- No duplicate records were found.
-- Fraud cases were observed in CASH_OUT and TRANSFER transactions.
-- Fraudulent transactions showed a different amount distribution from legitimate transactions.
-- Fraud cases were distributed across the simulation period.
-
----
-
-## Machine Learning Approach
-
-The project will experiment with multiple classification algorithms:
-
-1. Logistic Regression – Baseline classification model.
-2. Random Forest – Ensemble learning model.
-3. XGBoost – Gradient boosting model.
-
-### Evaluation Metrics
-
-Because fraudulent transactions represent only approximately 0.129% of the dataset, accuracy alone is not sufficient.
-
-The following metrics will be considered:
-
-- Precision
-- Recall
-- F1-Score
-- Precision-Recall AUC (PR-AUC)
-- Confusion Matrix
-
-The final model will be selected based on its ability to identify fraudulent transactions while controlling false positives.
-
----
-
-## Project Structure
+## 📂 Project Structure
 
 ```text
 upi-fraud-detection-system/
 │
-├── frontend/
-│   ├── public/
-│   └── src/
-│
 ├── backend/
 │   ├── app/
+│   │   ├── database/
+│   │   │   ├── __init__.py
+│   │   │   └── connection.py
+│   │   │
+│   │   ├── models/
+│   │   │   ├── __init__.py
+│   │   │   └── transaction.py
+│   │   │
 │   │   ├── routes/
+│   │   │   ├── __init__.py
+│   │   │   ├── prediction.py
+│   │   │   ├── transactions.py
+│   │   │   └── dashboard.py
+│   │   │
+│   │   ├── schemas/
+│   │   │   ├── __init__.py
+│   │   │   └── transaction.py
+│   │   │
 │   │   ├── services/
-│   │   └── ml/
+│   │   │   ├── __init__.py
+│   │   │   ├── model_service.py
+│   │   │   └── prediction_service.py
+│   │   │
+│   │   └── main.py
+│   │
 │   └── requirements.txt
+│
+├── frontend/
+│   └── React application
 │
 ├── ml/
 │   ├── dataset/
@@ -167,23 +233,41 @@ upi-fraud-detection-system/
 │   ├── saved_models/
 │   │
 │   └── src/
-│       └── preprocessing.py
+│       ├── preprocessing.py
+│       ├── train.py
+│       ├── train_random_forest.py
+│       ├── train_xgboost.py
+│       ├── evaluate_threshold.py
+│       ├── evaluate_rf_threshold.py
+│       ├── evaluate_xgb_threshold.py
+│       ├── final_evaluation.py
+│       └── compare_final_models.py
 │
 ├── docs/
-│   ├── diagrams/
-│   ├── screenshots/
-│   ├── project_report/
-│   └── api_documentation/
+│   ├── api_documentation/
+│   │   └── backend_api.md
+│   └── project_report/
+│       └── model_comparison.md
 │
 ├── .gitignore
-└── README.md
+├── README.md
+└── requirements.txt
 ```
 
----
+*The structure above shows the principal project files; some generated datasets, model artifacts, and local database files are excluded from Git.*
 
-## Project Setup
+## ⚙️ Installation and Setup
 
-### 1. Clone the Repository
+### Prerequisites
+
+Install the following:
+
+- Python 3.11 or later
+- Node.js and npm
+- Git
+- Visual Studio Code (recommended)
+
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/OmmPrakash-07/upi-fraud-detection-system.git
@@ -191,132 +275,214 @@ git clone https://github.com/OmmPrakash-07/upi-fraud-detection-system.git
 cd upi-fraud-detection-system
 ```
 
-### 2. Create Python Virtual Environment
+### 2. Create and activate Python virtual environment
 
-```bash
-python -m venv venv
-```
-
-Activate on Windows PowerShell:
+Windows PowerShell:
 
 ```powershell
+python -m venv venv
+
 .\venv\Scripts\Activate.ps1
 ```
 
-### 3. Install Python Dependencies
+### 3. Install backend dependencies
 
-```bash
+```powershell
 pip install -r backend/requirements.txt
 ```
 
-### 4. Download the Dataset
+### 4. Prepare the dataset
 
-Download the PaySim dataset and place the CSV file inside:
+Download the PaySim synthetic mobile-money transaction dataset and place the original CSV inside:
 
 ```text
 ml/dataset/raw/
 ```
 
-Expected filename:
+The preprocessing script expects:
 
 ```text
 PS_20174392719_1491204439457_log.csv
 ```
 
-### 5. Run Data Preprocessing
+### 5. Run data preprocessing
 
-From the project root directory:
+From the project root:
 
-```bash
+```powershell
 python ml/src/preprocessing.py
 ```
 
-The preprocessing script performs:
+### 6. Train the Random Forest model
 
-- Dataset loading.
-- Initial feature selection.
-- One-Hot Encoding of transaction types.
-- Stratified train-test splitting.
-- Saving processed training and testing datasets.
+```powershell
+python ml/src/train_random_forest.py
+```
+
+Ensure the trained model is available at:
+
+```text
+ml/saved_models/random_forest_model.joblib
+```
+
+The backend expects this model file to exist before the first prediction request.
+
+### 7. Start FastAPI backend
+
+From the project root:
+
+```powershell
+uvicorn app.main:app --reload --app-dir backend
+```
+
+Backend URL:
+
+```text
+http://127.0.0.1:8000
+```
+
+Swagger documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+### 8. Start React frontend
+
+Open a separate terminal:
+
+```powershell
+cd frontend
+
+npm install
+
+npm run dev
+```
+
+Open the local URL provided by Vite, usually:
+
+```text
+http://localhost:5173
+```
+
+## 🔌 API Endpoints
+
+Base URL:
+
+```text
+http://127.0.0.1:8000
+```
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | API welcome message |
+| GET | `/health` | Health check |
+| GET | `/model/status` | Model loading status |
+| POST | `/api/v1/predict` | Predict transaction fraud |
+| GET | `/api/v1/transactions/` | Retrieve transaction history |
+| GET | `/api/v1/transactions/{transaction_id}` | Retrieve transaction details |
+| GET | `/api/v1/dashboard/stats` | Retrieve dashboard statistics |
+
+### Example: Fraud Prediction
+
+**Request**
+
+```http
+POST /api/v1/predict
+```
+
+```json
+{
+  "step": 120,
+  "amount": 7500,
+  "type": "TRANSFER"
+}
+```
+
+**Example response**
+
+```json
+{
+  "is_fraud": false,
+  "fraud_probability": 0.274755,
+  "risk_level": "LOW",
+  "model_name": "Random Forest",
+  "threshold": 0.7
+}
+```
+
+### Risk Classification
+
+| Probability | Risk Level |
+|---|---|
+| Below 30% | LOW |
+| 30% to below 70% | MEDIUM |
+| 70% or above | HIGH |
+
+The fraud classification is based on the 70% threshold. Risk levels are application-defined categories.
+
+## 🧪 Testing
+
+The backend APIs have been tested using FastAPI Swagger UI.
+
+Verified functionality includes:
+
+- Successful transaction prediction.
+- Invalid transaction type validation.
+- Negative amount validation.
+- Model loading and status verification.
+- Saving predictions to SQLite.
+- Retrieving transaction history.
+- Retrieving individual transaction details.
+- Handling non-existent transaction IDs.
+- Calculating dashboard statistics.
+
+## 🔐 Data and Security Considerations
+
+- Dataset files and trained model artifacts are excluded from Git.
+- Local SQLite database files are excluded from Git.
+- Input validation is handled through Pydantic.
+- CORS is configured for the local React development server.
+- No real banking credentials, UPI PINs, or OTPs are collected.
+
+## 🚀 Future Enhancements
+
+- Complete React dashboard and frontend integration.
+- PostgreSQL database migration.
+- Advanced fraud analytics and visualizations.
+- SHAP-based model explainability.
+- Improved model performance and threshold calibration.
+- Authentication and role-based access control.
+- Real-time transaction monitoring.
+- Cloud deployment using suitable hosting services.
+- Automated model retraining and monitoring.
+
+## ⚠️ Limitations and Disclaimer
+
+This project is an academic prototype built using the PaySim synthetic mobile-money dataset.
+
+PaySim does not represent actual UPI banking transaction records. Consequently:
+
+- Predictions are based on synthetic transaction patterns.
+- The model has not been validated on real UPI transaction data.
+- Fraud probability scores are model estimates, not guaranteed real-world probabilities.
+- The current system is not integrated with any bank, UPI application, or payment gateway.
+- It is not intended for production financial decision-making.
+
+## 👨‍💻 Developer
+
+**Omm Prakash Parida**
+
+B.Tech Student | Full Stack Developer | Machine Learning Enthusiast
+
+GitHub: [OmmPrakash-07](https://github.com/OmmPrakash-07)
+
+Project Repository: [UPI Fraud Detection System](https://github.com/OmmPrakash-07/upi-fraud-detection-system)
 
 ---
 
-## Current Preprocessing Results
-
-The dataset was split using an 80:20 train-test ratio.
-
-| Dataset | Records | Features |
-|---|---:|---:|
-| Training | 5,090,096 | 7 |
-| Testing | 1,272,524 | 7 |
-
-The stratified split maintains approximately the same fraud distribution in both datasets.
-
-### Selected Features
-
-- `step`
-- `amount`
-- `type_CASH_IN`
-- `type_CASH_OUT`
-- `type_DEBIT`
-- `type_PAYMENT`
-- `type_TRANSFER`
-
-Target variable: `isFraud`
-
----
-
-## Development Roadmap
-
-- [x] Phase 1 – Project initialization and environment setup.
-- [x] Phase 2 – Dataset collection, exploratory data analysis, and preprocessing.
-- [ ] Phase 3 – Machine Learning model training and evaluation.
-- [ ] Phase 4 – FastAPI backend development.
-- [ ] Phase 5 – React frontend and dashboard development.
-- [ ] Phase 6 – PostgreSQL database integration.
-- [ ] Phase 7 – Advanced fraud detection and explainability.
-- [ ] Phase 8 – Testing, deployment, and documentation.
-
----
-
-## Future Enhancements
-
-- Real-time transaction risk prediction through API.
-- Fraud probability scoring.
-- Interactive transaction monitoring dashboard.
-- SHAP-based prediction explanations.
-- Transaction velocity and suspicious activity analysis.
-- Historical fraud analytics.
-- Model performance monitoring.
-
----
-
-## Limitations
-
-- The current implementation uses synthetic PaySim data, not actual UPI transaction records.
-- Predictions are experimental and are not suitable for real banking decisions.
-- Real-time payment gateway and bank integration are not currently implemented.
-- Model performance will be evaluated during the Machine Learning development phase.
-
----
-
-## Project Information
-
-**Project Name:** Real-Time UPI Fraud Detection System Using Machine Learning
-
-**Project Type:** Final Year Major Project
-
-**Domain:** Machine Learning, Artificial Intelligence, FinTech
-
-**Development Status:** In Progress
-
-**Developer:** Omm Prakash Parida
-
-**GitHub Repository:**  
-https://github.com/OmmPrakash-07/upi-fraud-detection-system
-
----
-
-## Disclaimer
-
-This project is developed for academic and educational purposes. It is a prototype for studying machine learning-based financial fraud detection and should not be considered a production-ready banking security solution.
+<p align="center">
+  <strong>Built as a Final Year B.Tech Major Project</strong>
+  <br/>
+  Machine Learning • Fraud Detection • Full Stack Development
+</p>
